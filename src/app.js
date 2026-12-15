@@ -357,6 +357,7 @@ function render(force){
   if(gate){
     if(!force && document.getElementById("gate")) return;
     lastSig = "";
+    if(MODO==="facilitador" && !S.nomeFac){ $("#dot").className = "dot"; $("#statusTxt").textContent = ONLINE ? "aguardando login" : "modo local (só este navegador)"; }
     return MODO==="facilitador" ? renderLogin() : renderBoasVindas();
   }
   renderTabs();
