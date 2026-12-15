@@ -252,6 +252,8 @@ function participantUrl(d){
 /* resolve ?d= pelo código (2026-03), pelo id, ou pelo tipo antigo (marcou/comunicacao/ccp) */
 function resolverCur(){
   if(MODO==="facilitador"){
+    const rel = params.get("rel") && S.dins.find(d => d.codigo === params.get("rel") && !d.arquivada);
+    if(rel && !S.relAplicado){ S.relAplicado = true; SO.din = rel.id; store("sorteio-din", rel.id); }
     if(ABAS_FIXAS.includes(S.cur)) return;
     const so = S.dins.find(d => !INTERATIVA(d.tipo) && !d.arquivada && (d.codigo===S.cur || d.id===S.cur));
     if(so){ SO.din = so.id; store("sorteio-din", so.id); S.cur = "sorteio"; return; }
